@@ -1,0 +1,60 @@
+
+import psutil
+import sys
+import os
+
+def platformsurvillance(foldername):
+    Border = "-"*50
+    Ret = False
+
+    Ret = os.path.exist(foldername)
+    if (Ret == True):
+        Ret = os.path.isdir(foldername)
+        if(Ret == False):
+            print("unable to proced as directory name is existing but its not a directory")
+    else:
+        os.mkdir(foldername)
+        print("directory for the logfile get created successfully")
+
+def main():
+
+    Border = "-"*50
+    print(Border)
+    print("--------Marvellous platform survillence system---------")
+    print(Border)
+
+    if(len(sys.argv)==2):
+        if(sys.argv[1] == "--h" or sys.argv[1] == "--H"):
+            print("this automation script is used to perform")
+            print("1: it fetch the information of running process")
+            print("2: it fetch the information about the primary storage as RAM")
+            print("3: it fetch the information about the secondary storage as HDD")
+            print("4: it fetch the information about the microprocessor")
+            print("5 : it get auto schedule periodically")
+            print("6: it maintain all the record into log file")
+            print("7: it senf the log file through mail periodically")
+            
+        elif(sys.argv[1] == "--u" or sys.argv[1] == "--U"):
+            print("use the automation script as :")
+            print(f"python {sys.argv[0]} time_intervall folder_name")
+            print("time_intervall : time in minute for periodic execution")
+            print("folder_name : name of the folder for log file creation")
+        else:
+            print("invalid number of arguments :")
+            print("unable to proced as argument are not matching")
+            
+    elif(len(sys.argv)==3):
+        platformsurvillance(sys.argv)
+            
+    else:
+        print("Invallid number of arguments")
+        print("unable to proceed as argument are not matching")
+        print("please use --h or --u flag for getting more details")
+
+
+    print(Border)
+    print("Thank you for using our automation system")
+    print(Border)
+
+if __name__ == "__main__":
+    main()
